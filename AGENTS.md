@@ -8,6 +8,8 @@
   concrete (e.g. a mandatory check before acting) instead of just restating it.
 - When writing or updating `AGENTS.md`, only add information that isn't already obvious from the
   repository itself (e.g. Git LFS tracking is visible in `.gitattributes` and marked on GitHub).
+  In particular, do not duplicate values defined in configuration files (e.g. the supported Python
+  versions in the CI matrix), as copies become outdated; reference the file instead.
 
 ## Chat replies
 
@@ -103,10 +105,10 @@
 
 ## CI failures
 
-- Fix CI failures automatically, iterating until all checks are green — no need to ask first.
+- Fix CI failures automatically, without asking first, and iterate until all checks pass.
 - After a fix for a failing build is merged into the default branch, **automatically** comment the
   Dependabot rebase command on each of Dependabot's open pull requests (without being asked), so
-  their checks re-run on top of the fix instead of staying red. Follow the mandatory steps in
+  their checks run again on top of the fix instead of continuing to fail. Follow the mandatory steps in
   "GitHub comments that @-mention a bot" below.
 
 ## GitHub comments that @-mention a bot
